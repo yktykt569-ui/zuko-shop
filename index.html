@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: sans-serif;
+    color: #fff;
+    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                url('bg.png') center/cover no-repeat fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+  .hero {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(6px);
+    padding: 30px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    max-width: 520px;
+    width: 100%;
+  }
+  h2 { margin: 0 0 18px; font-size: 26px; }
+  .choice-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  button {
+    padding: 13px 22px; font-size: 16px; border: none; border-radius: 10px;
+    cursor: pointer; background: #22c55e; color: #000; font-weight: bold;
+  }
+  .item-btn { background: rgba(31, 41, 55, 0.95); color: #fff; border: 1px solid #475569; font-weight: normal; }
+  .box {
+    margin-top: 20px; padding: 16px; background: rgba(15, 23, 42, 0.9);
+    border-radius: 12px; display: none; max-width: 520px; width: 100%;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  a.tg-link {
+    display: inline-block; margin-top: 10px; padding: 11px 20px;
+    background: #0088cc; color: #fff; text-decoration: none;
+    border-radius: 8px; font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <h2>ZUKO BLOX FRUITS SHOP</h2>
+    <div class="choice-row">
+      <button onclick="showCategory('fruit')">🍎 Fruit ဝယ်ရန်</button>
+      <button onclick="showCategory('acc')">👤 Acc ဝယ်ရန်</button>
+    </div>
+  </div>
+
+  <div id="fruit-list" class="box">
+    <h3>Fruit ရွေးပါ</h3>
+    <button class="item-btn" onclick="selectItem('Dragon Fruit', '12,000 Ks')">Dragon</button>
+    <button class="item-btn" onclick="selectItem('Kitsune Fruit', '15,000 Ks')">Kitsune</button>
+    <button class="item-btn" onclick="selectItem('Control Fruit', '10,000 Ks')">Control</button>
+    <button class="item-btn" onclick="selectItem('Magma Fruit', '5,000 Ks')">Magma</button>
+  </div>
+
+  <div id="acc-list" class="box">
+    <h3>Account ရွေးပါ</h3>
+    <button class="item-btn" onclick="selectItem('Max Level + CDK Acc', '25,000 Ks')">Max Lv + CDK</button>
+    <button class="item-btn" onclick="selectItem('Godhuman + Race V4 Acc', '35,000 Ks')">Godhuman + V4</button>
+  </div>
+
+  <div id="checkout" class="box">
+    <h3 id="item-name"></h3>
+    <p id="item-price" style="font-size: 18px; color: #4ade80; margin: 6px 0;"></p>
+    <a id="tg-btn" class="tg-link" href="#" target="_blank">Telegram မှတဆင့် ဝယ်ရန်</a>
+  </div>
+
+<script>
+  const tgUsername = "zuko664052_shop";
+
+  function showCategory(type) {
+    document.getElementById('fruit-list').style.display = (type === 'fruit') ? 'block' : 'none';
+    document.getElementById('acc-list').style.display = (type === 'acc') ? 'block' : 'none';
+    document.getElementById('checkout').style.display = 'none';
+  }
+
+  function selectItem(name, price) {
+    document.getElementById('checkout').style.display = 'block';
+    document.getElementById('item-name').innerText = name;
+    document.getElementById('item-price').innerText = "ဈေးနှုန်း - " + price;
+    const msg = encodeURIComponent(name + " (" + price + ") ဝယ်ချင်လို့ပါ");
+    document.getElementById('tg-btn').href = `https://t.me/${tgUsername}?text=${msg}`;
+  }
+</script>
+
+</body>
+</html>
